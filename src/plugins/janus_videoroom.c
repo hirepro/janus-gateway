@@ -9043,6 +9043,23 @@ void janus_videoroom_incoming_rtcp(janus_plugin_session *handle, janus_plugin_rt
 		uint32_t bitrate = janus_rtcp_get_remb(buf, len);
 		if(bitrate > 0) {
 			/* FIXME We got a REMB from this subscriber, should we do something about it? */
+			JANUS_LOG(LOG_INFO, "Sending bit rate remb to sub->pub");
+			janus_videoroom_publisher *rp = ps->publisher;
+			if(rp && rp->session) {
+				gateway->send_remb(rp->session->handle, bitrate);
+				janus_refcount_decrease_nodebug(&ps->ref);
+				janus_refcount_decrease_nodebug(&s->ref);
+				return;
+			}
+		}
+		{
+			janus_videoroom_publisher *rp = ps->publisher;
+			if(rp && rp->session) {
+				gateway->relay_rtcp(rp->session->handle, packet);
+				janus_refcount_decrease_nodebug(&ps->ref);
+				janus_refcount_decrease_nodebug(&s->ref);
+				return;
+			}
 		}
 		janus_refcount_decrease_nodebug(&ps->ref);
 		janus_refcount_decrease_nodebug(&s->ref);
