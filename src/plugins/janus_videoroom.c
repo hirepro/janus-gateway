@@ -9285,8 +9285,8 @@ static void janus_videoroom_recorder_create(janus_videoroom_publisher_stream *ps
 		memset(filename, 0, 255);
 		if(participant->recording_base) {
 			/* Use the filename and path we have been provided */
-			g_snprintf(filename, 255, "%s-%s-%d", participant->recording_base,
-				janus_videoroom_media_str(ps->type), ps->mindex);
+			g_snprintf(filename, 255, "%s-%s", participant->recording_base,
+				janus_videoroom_media_str(ps->type));
 			rc = janus_recorder_create_full(participant->room->rec_dir, type, ps->fmtp, filename);
 			if(rc == NULL) {
 				JANUS_LOG(LOG_ERR, "Couldn't open a %s recording file for this publisher!\n",
